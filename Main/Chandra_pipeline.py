@@ -132,6 +132,10 @@ def load_pipeline():
     # Log device info
     try:
         import torch
+        # BYPASS CUDNN: Prevents CUDNN_STATUS_NOT_INITIALIZED crashes on older drivers (like 535) 
+        # when running bleeding-edge PyTorch 2.5+. Forces PyTorch to use generic CUDA kernels instead.
+        torch.backends.cudnn.enabled = False
+        
         if torch.cuda.is_available():
             gpu_name = torch.cuda.get_device_name(0)
             gpu_mem = torch.cuda.get_device_properties(0).total_mem / (1024**3)
