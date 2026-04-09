@@ -1,0 +1,10 @@
+# Chandra OCR 2 Pipeline — Requirements
+# Install on your A100 machine inside a virtualenv:
+#   pip install -r requirements.txt
+#
+# For HuggingFace backend (local inference):
+chandra-ocr[hf]
+
+# Optional: flash-attention for better performance on A100
+# Install separately AFTER the above:
+#   pip install flash-attn --no-build-isolation
